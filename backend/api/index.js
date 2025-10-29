@@ -4,12 +4,12 @@ exports.default = handler;
 const core_1 = require("@nestjs/core");
 const app_module_1 = require("../src/app.module");
 const common_1 = require("@nestjs/common");
-let app;
-async function createApp() {
+let app = null;
+async function bootstrap() {
     if (!app) {
         app = await core_1.NestFactory.create(app_module_1.AppModule);
         app.enableCors({
-            origin: true,
+            origin: '*',
             methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
             allowedHeaders: ['Content-Type', 'Authorization'],
             credentials: true,
@@ -24,7 +24,8 @@ async function createApp() {
     return app;
 }
 async function handler(req, res) {
-    const app = await createApp();
-    return app.getHttpAdapter().getInstance()(req, res);
+    const app = await bootstrap();
+    const expressInstance = app.getHttpAdapter().getInstance();
+    return expressInstance(req, res);
 }
 //# sourceMappingURL=index.js.map
