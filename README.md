@@ -72,6 +72,10 @@ Frontend sẽ chạy tại: http://localhost:5173
 
 ## 🌐 Production
 
-- Backend: Deployed on Render
-- Frontend: Deployed on Vercel
-- Database: MongoDB Atlas
+✅ **Live App**: https://userapp-13epcn4g8-vinhs-projects-373b8979.vercel.app
+
+- **Backend**: https://user-registration-app-8gwq.onrender.com (Render)
+- **Frontend**: https://userapp-13epcn4g8-vinhs-projects-373b8979.vercel.app (Vercel)
+- **Database**: MongoDB Atlas
+
+Ứng dụng đã được deploy và hoạt động hoàn toàn!
