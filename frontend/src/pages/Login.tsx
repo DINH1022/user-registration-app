@@ -23,6 +23,7 @@ const Login = () => {
     setMessage('')
     
     try {
+      console.log('Login data:', data) // Sử dụng data để tránh warning
       await new Promise(resolve => setTimeout(resolve, 1000))
       
       const isSuccess = Math.random() > 0.3

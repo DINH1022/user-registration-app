@@ -9,7 +9,12 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   
   app.enableCors({
-    origin: ['http://localhost:3000', 'http://localhost:5173', 'https://your-frontend-domain.com'],
+    origin: [
+      'http://localhost:3000', 
+      'http://localhost:5173', 
+      'https://userappfe-amt0ga0c9-vinhs-projects-373b8979.vercel.app',
+      process.env.FRONTEND_URL
+    ],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization'],
   });
