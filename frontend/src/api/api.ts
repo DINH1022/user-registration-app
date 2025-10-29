@@ -1,6 +1,5 @@
 import axios from 'axios'
 
-// Create axios instance with base configuration
 const api = axios.create({
   baseURL: process.env.NODE_ENV === 'production' 
     ? 'https://your-backend-url.com/api' 
@@ -11,10 +10,8 @@ const api = axios.create({
   },
 })
 
-// Request interceptor
 api.interceptors.request.use(
   (config) => {
-    console.log('API Request:', config.method?.toUpperCase(), config.url)
     return config
   },
   (error) => {
@@ -22,14 +19,11 @@ api.interceptors.request.use(
   }
 )
 
-// Response interceptor
 api.interceptors.response.use(
   (response) => {
-    console.log('API Response:', response.status, response.config.url)
     return response
   },
   (error) => {
-    console.error('API Error:', error.response?.status, error.config?.url)
     return Promise.reject(error)
   }
 )
@@ -59,7 +53,6 @@ export interface ApiError {
   message?: string
 }
 
-// User registration API
 export const registerUser = async (data: RegisterData): Promise<RegisterResponse> => {
   try {
     const response = await api.post<RegisterResponse>('/user/register', data)

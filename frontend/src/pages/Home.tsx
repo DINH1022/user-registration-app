@@ -14,7 +14,7 @@ const Home = () => {
         
         <div className="grid md:grid-cols-2 gap-8 max-w-md mx-auto">
           <div className="bg-white p-6 rounded-lg shadow-md">
-            <h2 className="text-xl font-semibold text-gray-900 mb-4">New User?</h2>
+            <h2 className="text-xl font-semibold text-gray-900 mb-4">You are new User?</h2>
             <p className="text-gray-600 mb-4">
               Create your account and join our community today.
             </p>

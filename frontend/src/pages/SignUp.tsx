@@ -27,8 +27,7 @@ const SignUp = () => {
       setSuccessMessage(`Registration successful! Welcome, ${data.user.email}`)
       reset()
     },
-    onError: (error: Error) => {
-      console.error('Registration error:', error)
+    onError: () => {
     },
   })
 

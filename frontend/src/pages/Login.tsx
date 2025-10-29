@@ -23,10 +23,8 @@ const Login = () => {
     setMessage('')
     
     try {
-      // Mock login - simulate API call
       await new Promise(resolve => setTimeout(resolve, 1000))
       
-      // Mock success/error randomly for demo
       const isSuccess = Math.random() > 0.3
       
       if (isSuccess) {

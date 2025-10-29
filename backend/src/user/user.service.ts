@@ -13,17 +13,14 @@ export class UserService {
     const { email, password } = createUserDto;
 
     try {
-      // Check if user already exists
       const existingUser = await this.userModel.findOne({ email });
       if (existingUser) {
         throw new ConflictException('Email already exists');
       }
 
-      // Hash password
       const saltRounds = 10;
       const hashedPassword = await bcrypt.hash(password, saltRounds);
 
-      // Create new user
       const newUser = new this.userModel({
         email,
         password: hashedPassword,
@@ -43,7 +40,6 @@ export class UserService {
         throw error;
       }
       
-      // Handle MongoDB duplicate key error
       if (error.code === 11000) {
         throw new ConflictException('Email already exists');
       }
